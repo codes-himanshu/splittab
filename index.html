@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SplitTab — Split any bill, fair to the rupee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-mark">🧾</div>
+  <h1>SplitTab</h1>
+  <p class="tagline">Split any bill, fair to the last rupee.</p>
+</header>
+
+<main class="layout">
+
+  <section class="panel" aria-label="Bill details">
+
+    <div class="block">
+      <h2>1. Who's splitting this?</h2>
+      <div class="row">
+        <input type="text" id="personName" placeholder="Add a name" maxlength="20">
+        <button class="btn-accent" id="addPersonBtn">Add</button>
+      </div>
+      <ul class="chips" id="peopleList"></ul>
+    </div>
+
+    <div class="block">
+      <h2>2. What's on the bill?</h2>
+      <div class="row row-item">
+        <input type="text" id="itemName" placeholder="Item (e.g. Paneer Tikka)">
+        <input type="number" id="itemPrice" placeholder="₹" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="shared-by" id="sharedByList">
+        <span class="hint">Add people first to assign this item.</span>
+      </div>
+      <button class="btn-accent btn-full" id="addItemBtn">Add item</button>
+      <ul class="item-list" id="itemList"></ul>
+    </div>
+
+    <div class="block">
+      <h2>3. Tax &amp; tip</h2>
+      <div class="row">
+        <label class="mini-label">Tax %<input type="number" id="taxPct" value="5" min="0" step="0.1" inputmode="decimal"></label>
+        <label class="mini-label">Tip %<input type="number" id="tipPct" value="0" min="0" step="0.1" inputmode="decimal"></label>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="resetBtn">Start over</button>
+  </section>
+
+  <section class="receipt-wrap" aria-label="Receipt">
+    <div class="receipt" id="receipt">
+      <div class="receipt-top">
+        <p class="receipt-store">SPLITTAB</p>
+        <p class="receipt-sub">itemized split</p>
+      </div>
+
+      <div class="receipt-line dashed"></div>
+
+      <div id="receiptItems" class="receipt-items">
+        <p class="empty">No items yet. Add people and items on the left — your split appears here.</p>
+      </div>
+
+      <div class="receipt-line dashed"></div>
+
+      <div class="receipt-totals" id="receiptTotals"></div>
+
+      <div class="receipt-line dashed"></div>
+
+      <div class="receipt-people" id="receiptPeople"></div>
+
+      <div class="receipt-zigzag"></div>
+    </div>
+
+    <button class="btn-copy" id="copyBtn">Copy summary</button>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a class="badge-link" href="https://digitalheroesco.com" target="_blank" rel="noopener">Built for Digital Heroes</a>
+  <p class="maker">
+    Made by <strong>Himanshu Mishra</strong> · <a href="mailto:himan93054@gmail.com">himan93054@gmail.com</a>
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
